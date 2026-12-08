@@ -1,6 +1,6 @@
 # 🛒 PrimeTech - Full-Stack E-Commerce Platform
 
-A full-stack electronics store built with Angular and .NET. It covers product discovery, cart, checkout, order tracking, and account management, plus an Admin Dashboard for managing the store and viewing analytics. The website is available in two languages: **English** and **Georgian (ქართული)**.
+A full-stack electronics store built with Angular and .NET. It covers product discovery, cart, checkout, order tracking, and account management, plus an Admin Dashboard for managing the store and viewing analytics. The website is available in two languages: **English** and **Georgian**.
 
 ## 📸 Screenshots
 
