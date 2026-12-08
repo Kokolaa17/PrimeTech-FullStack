@@ -1,6 +1,6 @@
 # 🛒 PrimeTech - Full-Stack E-Commerce Platform
 
-A full-stack electronics store built with Angular and .NET. It covers product discovery, cart, checkout, order tracking, and account management, plus an Admin Dashboard for managing the store and viewing analytics. The website is available in two languages: **English** and **Georgian**.
+A full-stack electronics store built with Angular and .NET. It covers product discovery, cart, checkout, order tracking, and account management, plus an Admin Dashboard for managing the store and viewing analytics. The website is fully responsive and available in two languages: **English** and **Georgian**.
 
 ## 📸 Screenshots
 
@@ -64,6 +64,7 @@ A full-stack electronics store built with Angular and .NET. It covers product di
 <img width="1896" height="907" alt="image" src="https://github.com/user-attachments/assets/c793f5d9-1471-4299-8790-7fff0888cbb2" />
 
 ### API Documentation (Swagger)
+
 <img width="1900" height="906" alt="image" src="https://github.com/user-attachments/assets/10818752-21f2-48e9-87a3-916cb1c2d525" />
 
 <img width="1896" height="906" alt="image" src="https://github.com/user-attachments/assets/29ac521e-7a57-41fb-bcf6-7e5fb568e70a" />
@@ -74,11 +75,11 @@ A full-stack electronics store built with Angular and .NET. It covers product di
 
 <img width="1896" height="802" alt="image" src="https://github.com/user-attachments/assets/1c371c26-9ad3-4b90-a90b-db06162adc60" />
 
-
 ## ✨ Features
 
 ### Customer
 - **Bilingual interface:** full support for English and Georgian
+- **Fully responsive design:** works on desktop, tablet, and mobile
 - Registration and authentication
 - Landing page with products grouped by category
 - Shop page with sorting (price, newest, top-rated, most popular) and filtering (category, brand, price range, minimum rating, in-stock only)
