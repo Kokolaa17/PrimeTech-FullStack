@@ -1,0 +1,102 @@
+.home-section-3 {
+    margin: 30px auto;
+    padding-inline: 15px; // გვერდებიდან დაზღვევა პატარა ეკრანებისთვის
+
+    @media (min-width: 768px) {
+        margin: 50px auto;
+        padding-inline: 0;
+    }
+
+    .commerical-section {
+        max-width: 1440px;
+        margin: 0 auto;
+        background-color: #e8e8e8;
+        border-radius: 15px;
+        padding: 24px;
+        
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+
+        @media (min-width: 550px) {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        @media (min-width: 992px) {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    .commerical {
+        display: flex;
+        align-items: center;
+        justify-content: center; 
+        gap: 15px;
+        cursor: pointer;
+        padding: 10px;
+        transition: 0.3s ease;
+        width: 100%; 
+
+        svg {
+            width: 65px;
+            height: auto;
+            flex-shrink: 0; 
+            transition: all 0.3s ease;
+
+            @media (min-width: 768px) {
+                width: 70px;
+            }
+        }
+
+        p {
+            font-size: 18px;
+            font-family: Roboto Flex, sans-serif;
+            width: 100%;
+            max-width: 140px; 
+            font-weight: 600;
+            line-height: 1.2;
+            margin: 0;
+            transition: all 0.3s ease;
+
+            @media (min-width: 768px) {
+                font-size: 20px;
+            }
+        }
+
+        .bicyle,
+        .box,
+        .prices,
+        .clock {
+            transition: all 0.3s ease;
+        }
+
+        &:hover {
+            .bicyle {
+                transform: translateX(15px);
+            }
+
+            .box {
+                transform: translateY(-8px);
+            }
+
+            .prices {
+                transform: translateX(-8px);
+            }
+
+            .clock {
+                transform: rotate(180deg);
+            }
+
+            p {
+                transform: scale(1.03);
+                color: #EC5E2A;
+            }
+        }
+    }
+
+    svg [data-color="2"] {
+        fill: #EC5E2A !important;
+    }
+}
+

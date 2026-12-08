@@ -1,0 +1,135 @@
+<section>
+  <div class="login-form">
+    <button (click)="closeLogIn()" class="closeButton">
+      <i class="fa-solid fa-x"></i>
+    </button>
+
+    @if (resetStep() === null) {
+      <h2>{{ 'nav.log in' | translate }}</h2>
+      <form [formGroup]="logInForm" (submit)="logIn()">
+        <div class="inputs">
+          <input id="email2" type="email" placeholder="+" formControlName="email" />
+          <label for="email2">
+            <i class="fa-solid fa-envelope"></i> {{ 'logIn.Email' | translate }}
+          </label>
+        </div>
+
+        <div class="inputs">
+          <input id="password2" [type]="showPaassword() ? 'text' : 'password'" placeholder="+" formControlName="password" />
+          <label for="password2">
+            <i class="fa-solid fa-lock"></i> {{ 'logIn.Password' | translate }}
+          </label>
+          <span [style.color]="showPaassword() ? 'red' : 'black'" (click)="toggleShowPassword()">
+            <i class="fa-solid fa-eye"></i>
+          </span>
+        </div>
+
+        <div class="form-actions">
+          <button
+            [style.background-color]="logInForm.valid ? '#ec5e2a' : '#ccc'"
+            [disabled]="logInForm.invalid"
+            type="submit"
+            class="log-in-button">
+            {{ 'nav.log in' | translate }}
+          </button>
+
+          @if (failedAttempts() >= 3) {
+            <p class="forgot-hint">
+              {{ 'logIn.forgotPassword' | translate }}
+              <span (click)="openForgotPassword()">{{ 'logIn.resetHere' | translate }}</span>
+            </p>
+          }
+
+          <p>
+            {{ 'logIn.don\'t have an account?' | translate }}
+            <span (click)="goToRegister()">{{ 'logIn.register' | translate }}</span>
+          </p>
+        </div>
+      </form>
+    }
+
+    @if (resetStep() === 'forgot') {
+      <h2>{{ 'logIn.reset.title' | translate }}</h2>
+      <form [formGroup]="forgotForm" (submit)="sendResetCode()">
+        <div class="inputs">
+          <input id="resetEmail" type="email" placeholder="+" formControlName="email" />
+          <label for="resetEmail">
+            <i class="fa-solid fa-envelope"></i> {{ 'logIn.Email' | translate }}
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button [disabled]="forgotForm.invalid" type="submit" class="log-in-button">
+            {{ 'logIn.reset.sendCode' | translate }}
+          </button>
+          <p>
+            <span (click)="openForgotPassword()">← {{ 'logIn.reset.back' | translate }}</span>
+          </p>
+        </div>
+      </form>
+    }
+
+    @if (resetStep() === 'verify') {
+      <h2>{{ 'logIn.reset.verifyTitle' | translate }}</h2>
+      <form [formGroup]="verifyForm" (submit)="verifyCode()">
+        <div class="inputs">
+          <input id="verifyEmail" type="email" placeholder="+" formControlName="email" />
+          <label for="verifyEmail">
+            <i class="fa-solid fa-envelope"></i> {{ 'logIn.Email' | translate }}
+          </label>
+        </div>
+
+        <div class="inputs">
+          <input id="verifyCode" type="text" placeholder="+" formControlName="code" maxlength="6" />
+          <label for="verifyCode">
+            <i class="fa-solid fa-key"></i> {{ 'logIn.reset.code' | translate }}
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button [disabled]="verifyForm.invalid" type="submit" class="log-in-button">
+            {{ 'logIn.reset.verify' | translate }}
+          </button>
+          <p>
+            <span (click)="resetStep.set('forgot')">← {{ 'logIn.reset.back' | translate }}</span>
+          </p>
+        </div>
+      </form>
+    }
+
+    @if (resetStep() === 'change') {
+      <h2>{{ 'logIn.reset.newPasswordTitle' | translate }}</h2>
+      <form [formGroup]="changeForm" (submit)="changePassword()">
+        <div class="inputs">
+          <input id="newPassword" type="password" placeholder="+" formControlName="newPassword" />
+          <label for="newPassword">
+            <i class="fa-solid fa-lock"></i> {{ 'logIn.reset.newPassword' | translate }}
+          </label>
+        </div>
+
+        <div class="inputs">
+          <input id="confirmPassword" type="password" placeholder="+" formControlName="confirmPassword" />
+          <label for="confirmPassword">
+            <i class="fa-solid fa-lock"></i> {{ 'logIn.reset.confirmPassword' | translate }}
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button [disabled]="changeForm.invalid" type="submit" class="log-in-button">
+            {{ 'logIn.reset.save' | translate }}
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+
+  @if (isLogInSuccessful() === true) {
+    <div class="success-message">
+      <p>{{ logInMessage() | translate }}</p>
+    </div>
+  } @else if (isLogInSuccessful() === false) {
+    <div class="error-message">
+      <p>{{ logInMessage() | translate }}</p>
+    </div>
+  }
+</section>

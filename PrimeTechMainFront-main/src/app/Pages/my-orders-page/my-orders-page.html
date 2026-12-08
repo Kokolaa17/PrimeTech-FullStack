@@ -1,0 +1,91 @@
+<div class="my-orders-container">
+  @if (user()) {
+
+    <div class="page-header">
+      <div class="header-left">
+        <h1 class="page-title">
+          <i class="fa-solid fa-bag-shopping"></i>
+          {{ 'myOrders.title' | translate }}
+        </h1>
+        <p class="page-sub">
+          {{ 'myOrders.greeting' | translate }}, <strong>{{ user()?.name }}</strong> — {{ 'myOrders.subtitle' | translate }}
+        </p>
+      </div>
+      <div class="header-stats">
+        <div class="hstat">
+          <span class="hstat-value">{{ orders().length }}</span>
+          <span class="hstat-label">{{ 'myOrders.stats.orders' | translate }}</span>
+        </div>
+        <div class="hstat-divider"></div>
+        <div class="hstat">
+          <span class="hstat-value">${{ totalSpent() | number: '1.2-2' }}</span>
+          <span class="hstat-label">{{ 'myOrders.stats.totalSpent' | translate }}</span>
+        </div>
+        <div class="hstat-divider"></div>
+        <div class="hstat">
+          <span class="hstat-value">{{ user()?.purchaseCount }}</span>
+          <span class="hstat-label">{{ 'myOrders.stats.purchases' | translate }}</span>
+        </div>
+      </div>
+    </div>
+
+    @if (orders().length) {
+      <div class="orders-grid">
+        @for (order of orders(); track order.id) {
+          <div class="order-card">
+
+            <div class="order-top">
+              <span class="order-id">#{{ order.id }}</span>
+              <span class="order-status" [ngClass]="getStatusClass(order.status)">
+                {{ getStatusLabel(order.status) | translate }}
+              </span>
+            </div>
+
+            <div class="order-meta">
+              <span class="order-date">
+                <i class="fa-regular fa-calendar"></i>
+                {{ order.createdAt | date: 'MMM d, y · h:mm a' }}
+              </span>
+              <span class="order-payment">
+                <i [class]="getPaymentIcon(order.paymentMethod)"></i>
+                {{ getPaymentLabel(order.paymentMethod) | translate }}
+              </span>
+            </div>
+
+            <div class="order-items">
+              @for (item of order.items; track item.productId) {
+                <div class="item-row">
+                  <span class="item-name">{{ item.productName }}</span>
+                  <div class="item-meta">
+                    <span class="qty">×{{ item.quantity }}</span>
+                    <span class="unit">${{ item.unitPrice | number }}</span>
+                    <span class="subtotal">${{ item.subTotal | number }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+
+            @if (order.status === 0 || (order.status === 1 && order.paymentMethod !== 1)) {
+              <button class="cancel-btn" (click)="cancelOrder(order.id)">
+                <i class="fa-solid fa-xmark"></i>
+                {{ 'myOrders.cancelOrder' | translate }}
+              </button>
+            }
+
+            <div class="order-footer">
+              <span>{{ 'myOrders.total' | translate }}</span>
+              <span>${{ order.totalAmount | number: '1.2-2' }}</span>
+            </div>
+
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <i class="fa-solid fa-box-open"></i>
+        <p>{{ 'myOrders.empty' | translate }}</p>
+      </div>
+    }
+
+  }
+</div>

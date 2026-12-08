@@ -1,0 +1,243 @@
+.register-section {
+  max-width: 1440px;
+  min-height: 75vh;
+  margin: 0 auto;
+  margin-top: 150px;
+  position: relative;
+  overflow: hidden;
+  padding: 0 16px;
+  box-sizing: border-box;
+
+  .register-container {
+    display: flex;
+    flex-direction: column;
+    animation: fromTop 0.3s ease-out;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+
+    h2 {
+      font-size: 27px;
+      padding-bottom: 30px;
+      font-family: Roboto Slab, serif;
+      text-align: center;
+      border-bottom: 2px solid #ec5e2a;
+      letter-spacing: 5px;
+      width: 100%;
+      margin: 0 auto;
+    }
+  }
+
+  form {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 40px;
+
+    .inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      width: 100%;
+
+      span {
+        position: absolute;
+        right: 15px;
+        top: 13px;
+        cursor: pointer;
+        z-index: 2;
+      }
+
+      label {
+        font-size: 18px;
+        font-family: Roboto Slab, serif;
+        position: absolute;
+        top: 8px;
+        left: 5px;
+        font-weight: 300;
+        pointer-events: none;
+        transition: all 0.2s ease;
+        color: #888;
+      }
+
+      input {
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        width: 100%;
+        box-sizing: border-box;
+        transition: border-color 0.2s, box-shadow 0.2s;
+
+        &::placeholder {
+          opacity: 0;
+        }
+
+        &:focus,
+        &:not(:placeholder-shown) {
+          outline: none;
+          
+          + label {
+            top: -13px;
+            background-color: #fff;
+            padding: 0px 5px;
+            font-size: 14px;
+          }
+        }
+      }
+    }
+
+    .button-writing {
+      display: flex;
+      flex-direction: column;
+
+      .submit-btn-wrapper {
+        width: 100%;
+      }
+
+      button {
+        font-weight: 500;
+        font-size: 0.89rem;
+        line-height: 1.75;
+        letter-spacing: 0.02857em;
+        width: 100%;
+        border-radius: 12px;
+        color: #fff;
+        background-color: #ec5e2a;
+        cursor: pointer;
+        padding: 15px;
+        border: none;
+        transition: all 0.2s ease;
+
+        &:disabled {
+          background-color: #ccc !important;
+          cursor: not-allowed;
+          box-shadow: none !important;
+          transform: none !important;
+        }
+
+        &:hover:not(:disabled) {
+          background-color: #d4541a;
+        }
+      }
+
+      p {
+        margin-top: 15px;
+        text-align: center;
+        font-size: 14px;
+        font-family: Roboto Slab, serif;
+
+        span {
+          color: #ec5e2a;
+          text-decoration: none;
+          font-weight: 500;
+          cursor: pointer;
+          margin-left: 4px;
+          
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+
+  // Angular Validation Styling
+  .ng-invalid.ng-touched:not(form) {
+    border: 1px solid #e74c3c !important;
+
+    &:focus {
+      box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.2);
+    }
+
+    + label {
+      color: #e74c3c !important;
+    }
+  }
+
+  .ng-valid.ng-touched:not(form) {
+    border: 1px solid #27ae60 !important;
+
+    &:focus {
+      box-shadow: 0 0 0 2px rgba(39, 174, 96, 0.2);
+    }
+
+    + label {
+      color: #27ae60 !important;
+    }
+  }
+
+  // Message Mixins & Alerts
+  $error-bg: #fff0ee;
+  $error-border: #e74c3c;
+  $error-text: #c0392b;
+
+  $success-bg: #eafaf1;
+  $success-border: #27ae60;
+  $success-text: #1e8449;
+
+  @mixin alert-message($bg, $border-color, $text-color, $icon) {
+    width: fit-content;
+    margin: 0 auto;
+    background-color: $bg;
+    border: 1px solid $border-color;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-top: 25px;
+    color: $text-color;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    animation: fromBottom 0.3s ease-out;
+
+    p {
+      margin: 0;
+    }
+
+    &::before {
+      content: $icon;
+      font-size: 15px;
+      font-weight: 700;
+      color: $border-color;
+      flex-shrink: 0;
+    }
+  }
+
+  .success-message {
+    @include alert-message($success-bg, $success-border, $success-text, "✓");
+  }
+
+  .error-message {
+    @include alert-message($error-bg, $error-border, $error-text, "✕");
+  }
+
+  // Animations
+  @keyframes fromBottom {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fromTop {
+    from {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

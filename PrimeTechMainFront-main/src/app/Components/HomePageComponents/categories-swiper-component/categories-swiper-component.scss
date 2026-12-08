@@ -1,0 +1,403 @@
+.categories-slider {
+  margin-top: 30px;
+  padding-inline: 10px;
+
+  @media (min-width: 768px) {
+    margin-top: 50px;
+    padding-inline: 5px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 1.2;
+
+      @media (min-width: 768px) {
+        font-size: 20px;
+      }
+
+      .title-bar {
+        width: 4px;
+        height: 18px;
+        background: #EC5E2A;
+        border-radius: 2px;
+        display: inline-block;
+        flex-shrink: 0;
+
+        @media (min-width: 768px) {
+          height: 22px;
+        }
+      }
+
+      img {
+        width: 20px;
+        height: 20px;
+        @media (min-width: 768px) {
+          width: 24px;
+          height: 24px;
+        }
+      }
+    }
+
+    .view-all {
+      font-size: 12px;
+      color: #EC5E2A;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      font-family: Roboto Flex, sans-serif;
+      white-space: nowrap;
+
+      @media (min-width: 768px) {
+        font-size: 13px;
+      }
+
+      &:hover { opacity: 0.8; }
+    }
+  }
+
+  swiper-container {
+    background-color: #f5f5f5;
+    border-radius: 12px;
+    padding: 12px;
+
+    @media (min-width: 768px) {
+      padding: 20px;
+    }
+
+    --swiper-wrapper-transition-timing-function: ease;
+
+    swiper-slide {
+      height: auto; 
+      box-sizing: border-box;
+      display: flex; // უზრუნველყოფს, რომ ყველა ბარათი ერთნაირი სიმაღლის იყოს
+
+      .product-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;          
+        height: 100%;
+        cursor: pointer;
+        border-radius: 12px;
+        border: 0.5px solid #e5e5e5;
+        background-color: #fff;
+        overflow: hidden;
+        transition: border-color 0.15s, transform 0.15s;
+
+        &:hover {
+          border-color: #EC5E2A;
+          img { transform: scale(1.03); }
+        }
+
+        .display-error, .display-success {
+          position: absolute;
+          inset: 0;
+          backdrop-filter: blur(6px) brightness(75%);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 12px;
+          z-index: 2;
+          padding: 10px;
+
+          p {
+            font-family: Roboto Slab, serif;
+            font-size: 14px;
+            color: #fff;
+            text-align: center;
+            margin: 0;
+
+            @media (min-width: 768px) {
+              font-size: 18px;
+            }
+          }
+
+          i {
+            font-size: 24px;
+            color: #fff;
+            @media (min-width: 768px) {
+              font-size: 32px;
+            }
+          }
+        }
+
+        .image-container {
+          position: relative;
+          width: 100%;
+          height: 120px; // ოდნავ პატარა მობილურისთვის
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 8px;
+          box-sizing: border-box;
+
+          @media (min-width: 768px) {
+            height: 150px;
+            padding-top: 12px;
+          }
+
+          img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.15s;
+          }
+
+          .badge-stock {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            font-size: 9px;
+            font-weight: 500;
+            padding: 2px 6px;
+            border-radius: 20px;
+            line-height: 1.2;
+            white-space: nowrap;
+
+            @media (min-width: 768px) {
+              top: 8px;
+              left: 8px;
+              font-size: 11px;
+              padding: 3px 8px;
+            }
+
+            &.in-stock {
+              background-color: #fef3c7;
+              color: #92400e;
+            }
+
+            &.out-of-stock {
+              background-color: #fee2e2;
+              color: #991b1b;
+            }
+          }
+
+          .badge-label {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            background: #EC5E2A;
+            color: #fff;
+            font-size: 9px;
+            font-weight: 500;
+            padding: 2px 6px;
+            border-radius: 20px;
+
+            @media (min-width: 768px) {
+              top: 8px;
+              right: 8px;
+              font-size: 10px;
+              padding: 2px 7px;
+            }
+          }
+
+          .badge-discount {
+            position: absolute;
+            bottom: -5px;
+            right: 6px;
+            background: #ef4444;
+            color: #fff;
+            font-size: 9px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 20px;
+
+            @media (min-width: 768px) {
+              right: 8px;
+              font-size: 10px;
+              padding: 3px 7px;
+            }
+          }
+        }
+
+        .rating {
+          display: flex;
+          align-items: center;
+          gap: 3px;
+          font-size: 10px;
+          color: #888;
+          padding: 6px 8px 0;
+          font-family: Roboto Flex, sans-serif;
+
+          @media (min-width: 768px) {
+            font-size: 11px;
+            padding: 6px 10px 0;
+          }
+
+          .stars {
+            color: #f59e0b;
+            font-size: 11px;
+            letter-spacing: -1px;
+
+            @media (min-width: 768px) {
+              font-size: 12px;
+            }
+          }
+        }
+
+        article {
+          padding: 6px 8px 10px;
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+
+          @media (min-width: 768px) {
+            padding: 8px 10px 12px;
+          }
+
+          h2 {
+            color: #3B3B3B;
+            font-weight: 400;
+            font-size: 11px;
+            line-height: 1.3;
+            max-height: 28px;
+            overflow: hidden;
+            font-family: Roboto Flex, sans-serif;
+            word-break: break-word;
+            margin: 0;
+
+            @media (min-width: 768px) {
+              font-size: 12px;
+              max-height: 34px;
+              line-height: 1.4;
+            }
+          }
+
+          .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            flex-wrap: wrap;
+
+            .price-main {
+              color: #EC5E2A;
+              font-weight: 600;
+              font-size: 14px;
+              font-family: Roboto Flex, sans-serif;
+
+              @media (min-width: 768px) {
+                font-size: 16px;
+              }
+
+              &.out-of-stock { color: #888; }
+            }
+
+            .price-old {
+              color: #aaa;
+              font-size: 10px;
+              text-decoration: line-through;
+              font-family: Roboto Flex, sans-serif;
+
+              @media (min-width: 768px) {
+                font-size: 11px;
+              }
+            }
+          }
+
+          .warranty {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 9px;
+            color: #aaa;
+            font-family: Roboto Flex, sans-serif;
+
+            @media (min-width: 768px) {
+              font-size: 10px;
+            }
+
+            i { font-size: 10px; }
+          }
+        }
+
+        .action-buttons {
+          display: flex;
+          gap: 4px;
+          padding: 0 8px 8px;
+
+          @media (min-width: 768px) {
+            gap: 6px;
+            padding: 0 10px 10px;
+          }
+
+          .details-button {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            border: 1px solid #e5e5e5;
+            background: #fff;
+            color: #888;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            font-size: 13px;
+            transition: background 0.12s, border-color 0.12s;
+
+            @media (min-width: 768px) {
+              width: 34px;
+              height: 34px;
+              font-size: 15px;
+            }
+
+            &:hover {
+              background: #f5f5f5;
+              border-color: #ccc;
+            }
+          }
+
+          .add-to-cart-button {
+            flex: 1;
+            min-width: 0;
+            height: 30px;
+            border-radius: 6px;
+            border: none;
+            background: #EC5E2A;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: opacity 0.12s;
+            font-family: Roboto Flex, sans-serif;
+            white-space: nowrap;
+            overflow: hidden;
+
+            @media (min-width: 768px) {
+              height: 34px;
+              font-size: 12px;
+              gap: 5px;
+            }
+
+            &:hover { opacity: 0.88; }
+
+            &:disabled {
+              background: #f0f0f0;
+              color: #aaa;
+              cursor: not-allowed;
+            }
+          }
+        }
+      }
+    }
+  }
+}

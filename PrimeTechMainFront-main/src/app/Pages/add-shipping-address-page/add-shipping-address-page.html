@@ -1,0 +1,93 @@
+<section class="add-address-section">
+  <div class="wrapper">
+    <h1>
+      {{ 'shippingAddress.title' | translate }} 
+      <span>{{ 'shippingAddress.titleSpan' | translate }}</span>
+    </h1>
+    <p class="subtitle">{{ 'shippingAddress.subtitle' | translate }}</p>
+
+    <form [formGroup]="addressForm" (ngSubmit)="onSubmit()" id="addressForm">
+      <div class="form-grid">
+
+        <div class="field">
+          <input formControlName="street" type="text" id="street" [placeholder]="'shippingAddress.placeholders.street' | translate" />
+          <label for="street">{{ 'shippingAddress.labels.street' | translate }}</label>
+        </div>
+
+        <div class="field">
+          <input formControlName="city" type="text" id="city" [placeholder]="'shippingAddress.placeholders.city' | translate" />
+          <label for="city">{{ 'shippingAddress.labels.city' | translate }}</label>
+        </div>
+
+        <div class="field">
+          <input formControlName="country" type="text" id="country" [placeholder]="'shippingAddress.placeholders.country' | translate" />
+          <label for="country">{{ 'shippingAddress.labels.country' | translate }}</label>
+        </div>
+
+        <div class="field">
+          <input formControlName="zipCode" type="text" id="zipCode" [placeholder]="'shippingAddress.placeholders.zipCode' | translate" />
+          <label for="zipCode">{{ 'shippingAddress.labels.zipCode' | translate }}</label>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit">
+            <i class="fa-solid fa-plus"></i> {{ 'shippingAddress.submitBtn' | translate }}
+          </button>
+        </div>
+
+      </div>
+    </form>
+  </div>
+
+  @if (addStatus() === true) {
+    <div class="toast success">
+      <i class="fa-solid fa-circle-check"></i>
+      {{ 'shippingAddress.messages.success' | translate }}
+    </div>
+  } @else if (addStatus() === false) {
+    <div class="toast error">
+      <i class="fa-solid fa-circle-xmark"></i>
+      {{ addMessage() }}
+    </div>
+  }
+
+  <div class="addresses-list-wrapper">
+    <div class="list-header">
+      <h2>
+        {{ 'shippingAddress.listTitle' | translate }} 
+        <span>({{ addresses().length }})</span>
+      </h2>
+    </div>
+
+    @if (addresses().length === 0) {
+      <div class="empty-state">
+        <i class="fa-solid fa-location-dot"></i>
+        <p>{{ 'shippingAddress.emptyList' | translate }}</p>
+      </div>
+    }
+
+    <div class="address-grid">
+      @for (addr of addresses(); track addr.id) {
+        <div class="address-card">
+          <div class="card-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+
+          <div class="card-info">
+            <span class="card-street">{{ addr.street }}</span>
+            <span class="card-sub">{{ addr.city }}, {{ addr.country }}</span>
+            <span class="card-zip">
+              <i class="fa-solid fa-envelope"></i> {{ addr.zipCode }}
+            </span>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn-delete" (click)="onDelete(addr.id)" [title]="'shippingAddress.deleteTooltip' | translate">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

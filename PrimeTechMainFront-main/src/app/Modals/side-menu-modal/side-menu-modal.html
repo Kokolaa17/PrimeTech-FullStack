@@ -1,0 +1,23 @@
+<nav class="side-nav">
+  @if (userRole() == 1 || userRole() == 2) {
+    <ul>
+      @if (userRole() == 2) {
+        <li routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'userPage.Home' | translate }}</li>
+        <li routerLink="/shop-page" routerLinkActive="active">{{ 'userPage.Shop' | translate }}</li>
+      }
+      <li routerLink="/add-category" routerLinkActive="active">{{ 'userPage.Manage Categories' | translate }}</li>
+      <li routerLink="/add-brand" routerLinkActive="active">{{ 'userPage.Manage Brands' | translate }}</li>
+      <li routerLink="/add-product" routerLinkActive="active">{{ 'userPage.New Product' | translate }}</li>
+      @if (userRole() == 1) {
+        <li routerLink="/manage-users" routerLinkActive="active">{{ 'userPage.Users' | translate }}</li>
+      }
+      <li routerLink="/manage-orders" routerLinkActive="active">{{ 'userPage.Orders' | translate }}</li>
+      <li routerLink="/analytics" routerLinkActive="active">{{ 'userPage.Analytics' | translate }}</li>
+    </ul>
+  } @else {
+    <ul>
+      <li routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'userPage.Home' | translate }}</li>
+      <li routerLink="/shop-page" routerLinkActive="active">{{ 'userPage.Shop' | translate }}</li>
+    </ul>
+  }
+</nav>
